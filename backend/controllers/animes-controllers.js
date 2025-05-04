@@ -42,13 +42,13 @@ const createAnime = async (req, res, next) => {
   }
   try {
     await createdAnime.save(); // Enregistrement du jeu dans la base de données
-    user.games.push(createdAnime); // Ajout du jeu à l'utilisateur
+    user.animes.push(createdAnime); // Ajout du jeu à l'utilisateur
     await user.save(); // Enregistrement de l'utilisateur avec le nouveau jeu
   } catch (e) {
     const err = new errorHandler("Création dans la BD échouée.", 500);
     return next(err);
   }
-  res.status(201).json({ game: createdAnime });
+  res.status(201).json({ anime: createdAnime });
 };
 
 const getAllAnimes = async (req, res, next) => {
@@ -60,7 +60,7 @@ const getAllAnimes = async (req, res, next) => {
       return next(new errorHandler("Pas d'animes trouvés", 404));
     }
 
-    res.json({ games: allAnimes });
+    res.json({ animes: allAnimes });
   } catch (err) {
     return next(
       new errorHandler("Erreur lors de la récupération des animes", 500)

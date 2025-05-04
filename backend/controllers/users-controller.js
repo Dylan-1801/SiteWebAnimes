@@ -3,7 +3,7 @@ import errorHandler from "../handlers/error-handler.js";
 import User from "../models/user.js";
 
 const registerUser = async (req, res, next) => {
-  const { username, password, animes } = req.body;
+  const { username, password, animes, favoris } = req.body;
   let existingUser;
   try {
     existingUser = await User.findOne({ username: username });
@@ -29,6 +29,7 @@ const registerUser = async (req, res, next) => {
     username,
     password,
     animes,
+    favoris,
   });
 
   console.log("createdUser", createdUser);
