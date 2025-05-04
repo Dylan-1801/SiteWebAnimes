@@ -12,4 +12,4 @@ const animeSchema = new mongoose.Schema({
   owner: { type: mongoose.Schema.Types.ObjectId, ref: "User" },
 });
 
-export const Game = mongoose.model("Anime", animeSchema);
+export const Anime = mongoose.model("Anime", animeSchema);

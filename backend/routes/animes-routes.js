@@ -1,6 +1,6 @@
 import express from "express";
 import { check } from "express-validator";
-import animesController from "../controllers/animes-controller.js";
+import animesController from "../controllers/animes-controllers.js";
 import checkAuth from "../check-auth/check-auth.js";
 
 const router = express.Router();
