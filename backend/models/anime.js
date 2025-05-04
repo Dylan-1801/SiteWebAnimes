@@ -1,13 +1,15 @@
 import mongoose from "mongoose";
 
 const animeSchema = new mongoose.Schema({
-  titre: { type: String, required: true },
+  id: { type: String, required: true },
+  title: { type: String, required: true },
   synopsis: { type: String, required: true },
   studio: { type: String, required: true },
-  annee: { type: Number, required: true },
-  genres: [{ type: String }],
+  year: { type: Number, required: true },
+  episodes: [{ type: Number, required: true }],
   imageUrl: { type: String, required: true },
-  noteMoyenne: { type: Number, default: 0 },
+  rating: { type: Number, default: 0 },
+  owner: { type: mongoose.Schema.Types.ObjectId, ref: "User" },
 });
 
 export const Game = mongoose.model("Anime", animeSchema);
