@@ -1,5 +1,6 @@
 import jwt from "jsonwebtoken";
 import errorHandler from "../handlers/error-handler.js";
+
 const checkAuth = (req, res, next) => {
   try {
     if (req.method === "OPTIONS") {

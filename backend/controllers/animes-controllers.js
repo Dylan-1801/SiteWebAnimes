@@ -1,6 +1,6 @@
 import { validationResult } from "express-validator";
 import errorHandler from "../handlers/error-handler.js";
-import { Game } from "../models/game.js";
+import { Anime } from "../models/anime.js";
 import User from "../models/user.js";
 
 //POST
