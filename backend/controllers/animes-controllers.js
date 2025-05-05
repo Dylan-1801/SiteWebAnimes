@@ -71,11 +71,11 @@ const getAllAnimes = async (req, res, next) => {
 // Afficher un jeu par son id
 // GET
 const getAnimesById = async (req, res, next) => {
-  const animeId = req.params.gid; // Exemple : /api/tasks/t1
+  const animeId = req.params.aid;
 
   let anime;
   try {
-    game = await Game.findById(animeId);
+    anime = await Anime.findById(animeId);
   } catch (e) {
     console.log(e);
     const err = new errorHandler("Une erreur BD est survenue", 500);
@@ -92,7 +92,7 @@ const getAnimesById = async (req, res, next) => {
 // Mise a jour d'un jeu
 // PATCH
 export const updateAnime = async (req, res, next) => {
-  const animeId = req.params.gid;
+  const animeId = req.params.aid;
   const animeUpdates = req.body;
 
   try {
@@ -105,7 +105,7 @@ export const updateAnime = async (req, res, next) => {
     }
 
     res.status(200).json({
-      game: updatedAnime.toObject({ getters: true }),
+      anime: updatedAnime.toObject({ getters: true }),
     });
   } catch (err) {
     res
@@ -117,7 +117,7 @@ export const updateAnime = async (req, res, next) => {
 // Suppression d'un jeu
 // DELETE
 export const deleteAnime = async (req, res, next) => {
-  const animeId = req.params.gid;
+  const animeId = req.params.aid;
 
   try {
     const anime = await Anime.findByIdAndDelete(animeId).populate("owner"); // va chercher un jeu par son id et remplit automatiquement le champ owner avec les données de l'utilisateur qui possède le jeu
