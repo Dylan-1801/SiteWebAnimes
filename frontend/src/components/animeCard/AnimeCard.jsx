@@ -2,7 +2,7 @@ import Card from "../UIElements/Card";
 import { Link } from "react-router-dom";
 import { useContext, useState } from "react";
 import { AuthContext } from "../../context/auth-context";
-import Modal from "../UIElements/ModalMessageErreur";
+import Modal from "../modal/Modal";
 import "./AnimeCard.css";
 
 const AnimeCard = (props) => {
@@ -41,9 +41,6 @@ const AnimeCard = (props) => {
           <div className="anime-item__info">
             <h3>{props.title}</h3>
             <p>
-              <strong>Synopsis :</strong> {props.synopsis}
-            </p>
-            <p>
               <strong>Studio :</strong> {props.studio}
             </p>
             <p>
@@ -52,6 +49,14 @@ const AnimeCard = (props) => {
             <p>
               <strong>Note :</strong> {props.rating} / 5
             </p>
+            {props.synopsis && (
+              <p className="anime-synopsis">
+                <strong>Synopsis :</strong>{" "}
+                {props.synopsis.length > 100
+                  ? props.synopsis.slice(0, 100) + "..."
+                  : props.synopsis}
+              </p>
+            )}
           </div>
           {auth.isLoggedIn && (
             <div className="anime-item__actions">
