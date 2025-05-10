@@ -58,10 +58,14 @@ const AnimeCard = (props) => {
               </p>
             )}
           </div>
+
           {auth.isLoggedIn && (
             <div className="anime-item__actions">
               <Link to={`/animes/${props.id}`} className="button-edit">
                 Voir
+              </Link>
+              <Link to={`/animes/edit/${props.id}`} className="button-edit">
+                Modifier
               </Link>
               <button className="button-delete" onClick={showDeleteHandler}>
                 Supprimer

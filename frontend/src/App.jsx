@@ -8,8 +8,7 @@ import RootLayout from "./Containers/RootLayout";
 import ErrorPage from "./Containers/ErrorPage";
 import Animes from "./Containers/Animes";
 import AddAnime from "./Containers/AddAnime";
-import Register from "./Containers/Register";
-import Profil from "./Containers/Profil";
+import UpdateAnime from "./Containers/UpdateAnime";
 import Favoris from "./Containers/Favoris";
 import Auth from "./Containers/Auth";
 import { AuthContext } from "./context/AuthContext";
@@ -25,7 +24,7 @@ const routerLogin = createBrowserRouter([
       { index: true, element: <Animes /> },
       { path: "animes", element: <Animes /> },
       { path: "animes/add", element: <AddAnime /> },
-      { path: "profil", element: <Profil /> },
+      { path: "animes/edit/:id", element: <UpdateAnime /> },
       { path: "favoris", element: <Favoris /> },
     ],
   },
@@ -40,7 +39,6 @@ const router = createBrowserRouter([
     children: [
       { index: true, element: <Navigate to="/auth" replace /> },
       { path: "/auth", element: <Auth /> },
-      { path: "/register", element: <Register /> },
     ],
   },
 ]);
