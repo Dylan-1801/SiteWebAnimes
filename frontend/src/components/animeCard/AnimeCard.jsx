@@ -1,13 +1,40 @@
 import Card from "../UIElements/Card";
 import { Link } from "react-router-dom";
-import { useContext, useState } from "react";
+import { useContext, useState, useEffect } from "react";
 import { AuthContext } from "../../context/auth-context";
 import Modal from "../modal/Modal";
 import "./AnimeCard.css";
+import { useHttpClient } from "../../hooks/http-hook";
 
 const AnimeCard = (props) => {
   const auth = useContext(AuthContext);
   const [showModal, setShowModal] = useState(false);
+  const [isFavorite, setIsFavorite] = useState(false);
+  const { sendRequest } = useHttpClient();
+
+  useEffect(() => {
+    // Si la prop "favorites" contient cet anime, marquer comme favori
+    if (props.favorites && props.favorites.includes(props.id)) {
+      setIsFavorite(true);
+    }
+  }, [props.favorites, props.id]);
+
+  const toggleFavoriteHandler = async () => {
+    try {
+      await sendRequest(
+        `http://localhost:5000/api/users/${auth.userId}/favorites`,
+        "PATCH",
+        JSON.stringify({ animeId: props.id }),
+        {
+          "Content-Type": "application/json",
+          Authorization: "Bearer " + auth.token,
+        }
+      );
+      setIsFavorite((prev) => !prev);
+    } catch (err) {
+      console.error("Erreur lors de l'ajout aux favoris", err);
+    }
+  };
 
   const showDeleteHandler = () => {
     setShowModal(true);
@@ -66,6 +93,12 @@ const AnimeCard = (props) => {
               </Link>
               <button className="button-delete" onClick={showDeleteHandler}>
                 Supprimer
+              </button>
+              <button
+                className="button-favorite"
+                onClick={toggleFavoriteHandler}
+              >
+                {isFavorite ? "❤️ Retirer" : "🤍 Favori"}
               </button>
             </div>
           )}
