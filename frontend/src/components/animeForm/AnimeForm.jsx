@@ -2,7 +2,7 @@ import { useState, useEffect } from "react";
 import { useParams } from "react-router-dom";
 import "./AnimeForm.css";
 
-export default function AnimeForm({ onSaveAnime, animes }) {
+export default function AnimeForm({ onSaveAnime, animes = [] }) {
   const { id } = useParams();
 
   const [enteredValues, setEnteredValues] = useState({
@@ -16,7 +16,7 @@ export default function AnimeForm({ onSaveAnime, animes }) {
   });
 
   useEffect(() => {
-    if (id) {
+    if (id && animes.length > 0) {
       const existingAnime = animes.find((anime) => anime.id === id);
       if (existingAnime) {
         setEnteredValues({
@@ -46,16 +46,14 @@ export default function AnimeForm({ onSaveAnime, animes }) {
 
   const animeSubmitHandler = (event) => {
     event.preventDefault();
-    const newAnime = {
-      id: id || `a${animes.length + 1}`,
+    const animeData = {
       ...enteredValues,
     };
-    onSaveAnime(newAnime);
+    onSaveAnime(animeData);
   };
 
   return (
     <form onSubmit={animeSubmitHandler} className="anime-form">
-      <h2 className="title">{id ? "Modifier l'anime" : "Ajouter un anime"}</h2>
       <div className="control-row">
         <div className="control">
           <label htmlFor="title">Titre</label>

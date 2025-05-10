@@ -11,6 +11,7 @@
   text-align: center;
   margin-bottom: 1.5rem;
   color: #333;
+  font-size: 1.5rem;
 }
 
 .control-row {
@@ -27,6 +28,7 @@
 .control label {
   font-weight: 600;
   margin-bottom: 0.5rem;
+  color: #222;
 }
 
 .control input,
@@ -36,6 +38,14 @@
   font-size: 1rem;
   border-radius: 6px;
   border: 1px solid #ccc;
+  transition: border-color 0.2s ease;
+}
+
+.control input:focus,
+.control textarea:focus,
+.control select:focus {
+  border-color: #4d8eff;
+  outline: none;
 }
 
 .control textarea {
@@ -60,4 +70,10 @@
 
 .button:hover {
   background-color: #3169c8;
+}
+
+.button-flat {
+  background-color: #ccc;
+  color: #333;
+  margin-left: 1rem;
 }
