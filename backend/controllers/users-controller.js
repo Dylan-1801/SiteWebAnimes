@@ -118,6 +118,10 @@ const updateFavoriteAnime = async (req, res, next) => {
   const userId = req.params.uid;
   const { animeId } = req.body;
 
+  if (req.userData.userId !== userId) {
+    return res.status(403).json({ message: "Action non autorisée." });
+  }
+
   let user;
   try {
     user = await User.findById(userId);
@@ -135,9 +139,9 @@ const updateFavoriteAnime = async (req, res, next) => {
   const isFavorite = user.favoris.includes(animeId);
 
   if (isFavorite) {
-    user.favorites.pull(animeId);
+    user.favoris.pull(animeId);
   } else {
-    user.favorites.push(animeId);
+    user.favoris.push(animeId);
   }
 
   try {
