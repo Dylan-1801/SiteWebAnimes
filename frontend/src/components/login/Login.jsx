@@ -9,16 +9,13 @@ import { useHttpClient } from "../../hooks/http-hook";
 export default function Login() {
   const navigate = useNavigate();
   const auth = useContext(AuthContext);
-
   const { isLoading, error, sendRequest, clearError } = useHttpClient();
 
-  // Garder en mémoire les valeurs entrées par l'utilisateur
   const [enteredValues, setEnteredValues] = useState({
     username: "",
     password: "",
   });
 
-  // Fonction pour modifier les valeurs entrées par l'utilisateur utiilisée à chaque frappe sur le champ de texte
   const handleInputChange = (identifier, value) => {
     setEnteredValues((prevValue) => ({
       ...prevValue,
@@ -26,7 +23,6 @@ export default function Login() {
     }));
   };
 
-  // Fonction pour gérer la soumission du formulaire de connexion
   const authSubmitHandler = async (event) => {
     event.preventDefault();
     try {
@@ -35,7 +31,7 @@ export default function Login() {
         "POST",
         JSON.stringify(enteredValues),
         {
-          "Content-Type": "application/json",
+          Authorization: "Bearer " + auth.token,
         }
       );
       auth.login(response.userId, response.token);
@@ -47,23 +43,20 @@ export default function Login() {
 
   return (
     <>
-      <div>
-        {isLoading && <Spinner />}
-        <ModalMsgErreur message={error} onClose={() => clearError()} />
-      </div>
+      {isLoading && <Spinner />}
+      <ModalMsgErreur message={error} onClose={clearError} />
+
       <form onSubmit={authSubmitHandler} className="login-form">
         <h2>Connexion</h2>
 
         <div className="control-row">
           <div className="control no-margin">
-            <label htmlFor="email">Nom d'utilisateur</label>
+            <label htmlFor="username">Nom d'utilisateur</label>
             <input
               id="username"
-              type="username"
+              type="text"
               name="username"
-              onChange={(event) =>
-                handleInputChange("username", event.target.value)
-              }
+              onChange={(e) => handleInputChange("username", e.target.value)}
               value={enteredValues.username}
               required
             />
@@ -75,9 +68,7 @@ export default function Login() {
               id="password"
               type="password"
               name="password"
-              onChange={(event) =>
-                handleInputChange("password", event.target.value)
-              }
+              onChange={(e) => handleInputChange("password", e.target.value)}
               value={enteredValues.password}
               required
             />
