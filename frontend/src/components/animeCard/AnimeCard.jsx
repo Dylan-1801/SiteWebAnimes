@@ -61,9 +61,6 @@ const AnimeCard = (props) => {
 
           {auth.isLoggedIn && (
             <div className="anime-item__actions">
-              <Link to={`/animes/${props.id}`} className="button-edit">
-                Voir
-              </Link>
               <Link to={`/animes/edit/${props.id}`} className="button-edit">
                 Modifier
               </Link>
