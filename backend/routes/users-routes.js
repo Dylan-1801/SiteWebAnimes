@@ -12,9 +12,9 @@ router.post("/register", usersController.registerUser);
 router.post("/login", usersController.login);
 
 // Récupère les animes favoris d'un utilisateur
-router.get("/:uid/favorites", checkAuth, usersController.getUserFavorites);
+router.get("/:uid/favoris", checkAuth, usersController.getUserFavorites);
 
 // Met à jour les favoris d'un utilisateur
-router.patch("/:uid/favorites", checkAuth, usersController.updateFavoriteAnime);
+router.patch("/:uid/favoris", checkAuth, usersController.updateFavoriteAnime);
 
 export default router;
