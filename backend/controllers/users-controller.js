@@ -91,4 +91,62 @@ const login = async (req, res, next) => {
   });
 };
 
-export default { registerUser, login };
+// Afficher les favoris d'un utilisateur
+const getUserFavorites = async (req, res, next) => {
+  const userId = req.params.uid;
+
+  let userWithFavorites;
+  try {
+    userWithFavorites = await User.findById(userId).populate("favoris");
+  } catch (err) {
+    return next(new Error("Erreur lors du chargement des favoris"), 500);
+  }
+
+  if (!userWithFavorites) {
+    return next(new Error("Utilisateur non trouvé."), 404);
+  }
+
+  res.json({
+    favorites: userWithFavorites.favoris.map((anime) =>
+      anime.toObject({ getters: true })
+    ),
+  });
+};
+
+// Ajouter/retirer un anime des favoris d'un utilisateur
+const updateFavoriteAnime = async (req, res, next) => {
+  const userId = req.params.uid;
+  const { animeId } = req.body;
+
+  let user;
+  try {
+    user = await User.findById(userId);
+  } catch (err) {
+    return next(
+      new Error("Erreur lors de la récupération de l'utilisateur."),
+      500
+    );
+  }
+
+  if (!user) {
+    return next(new Error("Utilisateur non trouvé."), 404);
+  }
+
+  const isFavorite = user.favoris.includes(animeId);
+
+  if (isFavorite) {
+    user.favorites.pull(animeId);
+  } else {
+    user.favorites.push(animeId);
+  }
+
+  try {
+    await user.save();
+  } catch (err) {
+    return next(new Error("Échec de la mise à jour des favoris."), 500);
+  }
+
+  res.status(200).json({ message: "Favoris mis à jour." });
+};
+
+export default { registerUser, login, getUserFavorites, updateFavoriteAnime };
