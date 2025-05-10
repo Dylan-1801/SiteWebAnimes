@@ -4,9 +4,9 @@ import {
   Navigate,
 } from "react-router-dom";
 import { useState, useCallback } from "react";
-import RootLayout from "./Containers/RootLayout";
+import RootLayout from "./Containers/Roots";
 import ErrorPage from "./Containers/ErrorPage";
-import Animes from "./Containers/Animes";
+import Animes from "./Containers/Anime";
 import AddAnime from "./Containers/AddAnime";
 import UpdateAnime from "./Containers/UpdateAnime";
 import Favoris from "./Containers/Favoris";
