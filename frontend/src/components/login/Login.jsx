@@ -79,11 +79,6 @@ export default function Login() {
           <button className="button" type="submit">
             Se connecter
           </button>
-          <Link to="/register">
-            <button type="button" className="button button-flat">
-              S'inscrire
-            </button>
-          </Link>
         </p>
       </form>
     </>
