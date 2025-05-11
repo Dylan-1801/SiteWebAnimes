@@ -1,4 +1,4 @@
-import Card from "../UIElements/Card";
+import Card from "../card/Card";
 import { Link } from "react-router-dom";
 import { useContext, useState, useEffect } from "react";
 import { AuthContext } from "../../context/auth-context";

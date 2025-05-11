@@ -1,8 +1,8 @@
 import { useContext, useEffect, useState } from "react";
-import { AuthContext } from "../context/AuthContext";
+import { AuthContext } from "../context/auth-context";
 import { useHttpClient } from "../hooks/http-hook";
 import Spinner from "../components/UIElements/LoadingSpinner";
-import ModalMessageErreur from "../components/UIElements/ModalMessageErreur";
+import ModalMessageErreur from "../components/UIElements/ModalMsgErreur";
 import AnimeList from "../components/animeList/AnimeList";
 
 const Favoris = () => {

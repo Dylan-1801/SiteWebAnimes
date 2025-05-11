@@ -1,5 +1,5 @@
 import React from "react";
-import "./ModalMessageErreur.css";
+import "./ModalMsgErreur.css";
 
 const ModalMessageErreur = ({ message, onClose }) => {
   if (!message) return null;

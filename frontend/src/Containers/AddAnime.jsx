@@ -3,7 +3,7 @@ import { useNavigate } from "react-router-dom";
 import "./AddAnime.css";
 import { AuthContext } from "../context/auth-context";
 import { useHttpClient } from "../hooks/http-hook";
-import ModalMessageErreur from "../components/UIElements/ModalMessageErreur";
+import ModalMessageErreur from "../components/UIElements/ModalMsgErreur";
 import Spinner from "../components/UIElements/LoadingSpinner";
 import AnimeForm from "../components/animeForm/AnimeForm";
 

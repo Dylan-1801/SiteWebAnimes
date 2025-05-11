@@ -1,6 +1,6 @@
 import { useEffect, useState } from "react";
 import AnimeList from "../components/animeList/AnimeList";
-import ModalMessageErreur from "../components/UIElements/ModalMessageErreur";
+import ModalMessageErreur from "../components/UIElements/ModalMsgErreur";
 import Spinner from "../components/UIElements/LoadingSpinner";
 
 const Animes = () => {

@@ -11,7 +11,7 @@ import AddAnime from "./Containers/AddAnime";
 import UpdateAnime from "./Containers/UpdateAnime";
 import Favoris from "./Containers/Favoris";
 import Auth from "./Containers/Auth";
-import { AuthContext } from "./context/AuthContext";
+import { AuthContext } from "./context/auth-context";
 
 // Routes pour utilisateur connecté
 const routerLogin = createBrowserRouter([

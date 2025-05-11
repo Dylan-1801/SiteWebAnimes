@@ -1,5 +1,5 @@
-import AnimeCard from "./AnimeCard";
-import Card from "../UIElements/Card";
+import AnimeCard from "../animeCard/AnimeCard";
+import Card from "../card/Card";
 import { useContext } from "react";
 import { AuthContext } from "../../context/auth-context";
 import { Link } from "react-router-dom";
