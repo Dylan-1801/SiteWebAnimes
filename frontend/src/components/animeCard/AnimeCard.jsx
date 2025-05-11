@@ -22,7 +22,7 @@ const AnimeCard = (props) => {
   const toggleFavoriteHandler = async () => {
     try {
       await sendRequest(
-        `http://localhost:5000/api/users/${auth.userId}/favorites`,
+        `http://localhost:5000/api/users/${auth.userId}/favoris`,
         "PATCH",
         JSON.stringify({ animeId: props.id }),
         {
@@ -91,6 +91,7 @@ const AnimeCard = (props) => {
               <Link to={`/animes/edit/${props.id}`} className="button-edit">
                 Modifier
               </Link>
+
               <button className="button-delete" onClick={showDeleteHandler}>
                 Supprimer
               </button>

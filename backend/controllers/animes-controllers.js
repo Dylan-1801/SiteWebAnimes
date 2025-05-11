@@ -54,13 +54,14 @@ const createAnime = async (req, res, next) => {
 const getAllAnimes = async (req, res, next) => {
   try {
     const mongoAnimes = await Anime.find();
-    const allAnimes = mongoAnimes;
 
-    if (allAnimes.length === 0) {
+    if (mongoAnimes.length === 0) {
       return next(new errorHandler("Pas d'animes trouvés", 404));
     }
 
-    res.json({ animes: allAnimes });
+    res.json({
+      animes: mongoAnimes.map((anime) => anime.toObject({ getters: true })),
+    });
   } catch (err) {
     return next(
       new errorHandler("Erreur lors de la récupération des animes", 500)
