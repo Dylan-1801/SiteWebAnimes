@@ -20,7 +20,7 @@ const routerLogin = createBrowserRouter([
     element: <RootLayout />,
     errorElement: <ErrorPage />,
     children: [
-      { path: "/auth", element: <Navigate to="/animes" replace /> },
+      { path: "/login", element: <Navigate to="/animes" replace /> },
       { index: true, element: <Animes /> },
       { path: "animes", element: <Animes /> },
       { path: "animes/add", element: <AddAnime /> },
@@ -37,8 +37,9 @@ const router = createBrowserRouter([
     element: <RootLayout />,
     errorElement: <ErrorPage />,
     children: [
-      { index: true, element: <Navigate to="/auth" replace /> },
-      { path: "/auth", element: <Auth /> },
+      { path: "", element: <Animes /> },
+      { path: "animes", element: <Animes /> },
+      { path: "/login", element: <Auth /> },
     ],
   },
 ]);
