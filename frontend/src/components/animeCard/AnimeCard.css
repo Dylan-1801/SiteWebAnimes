@@ -87,6 +87,11 @@
   background-color: #c93c3c;
 }
 
+.favori-actif {
+  background-color: #ffcccc;
+  color: #b30000;
+}
+
 @media (max-width: 600px) {
   .anime-item__info h3 {
     font-size: 1.2rem;

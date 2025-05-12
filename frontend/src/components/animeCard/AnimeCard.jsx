@@ -96,7 +96,9 @@ const AnimeCard = (props) => {
                 Supprimer
               </button>
               <button
-                className="button-favorite"
+                className={`button-favorite ${
+                  isFavorite ? "favori-actif" : ""
+                }`}
                 onClick={toggleFavoriteHandler}
               >
                 {isFavorite ? "❤️ Retirer" : "🤍 Favori"}

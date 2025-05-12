@@ -20,7 +20,7 @@ const NavLinks = () => {
 
       {!auth.isLoggedIn && (
         <li>
-          <NavLink to="/auth">CONNEXION</NavLink>
+          <NavLink to="/login">CONNEXION</NavLink>
         </li>
       )}
 
