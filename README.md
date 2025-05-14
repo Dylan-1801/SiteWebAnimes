@@ -1,2 +1,5 @@
 # Projet
-Description du projet, comment l'exécuter, etc...
+
+Informations de connexion
+Nom d'utilisateur: Dylan
+Mot de passe : dylan
