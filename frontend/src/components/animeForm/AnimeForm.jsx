@@ -2,8 +2,10 @@ import { useState, useEffect } from "react";
 import { useParams } from "react-router-dom";
 import "./AnimeForm.css";
 import { useNavigate } from "react-router-dom";
+import { useTranslation } from "react-i18next";
 
 export default function AnimeForm({ onSaveAnime, animes = [] }) {
+  const { t } = useTranslation();
   const { id } = useParams();
   const navigate = useNavigate();
 
@@ -58,12 +60,12 @@ export default function AnimeForm({ onSaveAnime, animes = [] }) {
     <form onSubmit={animeSubmitHandler} className="anime-form">
       <div className="control-row">
         <div className="control">
-          <label htmlFor="title">Titre</label>
+          <label htmlFor="title">{t("title")}</label>
           <input
             id="title"
             type="text"
             name="title"
-            placeholder="Titre de l'anime"
+            placeholder={t("title_placeholder")}
             onChange={(e) => handleInputChange("title", e.target.value)}
             value={enteredValues.title}
             required
@@ -71,7 +73,7 @@ export default function AnimeForm({ onSaveAnime, animes = [] }) {
         </div>
 
         <div className="control">
-          <label htmlFor="studio">Studio</label>
+          <label htmlFor="studio">{t("studio")}</label>
           <input
             id="studio"
             type="text"
@@ -83,7 +85,7 @@ export default function AnimeForm({ onSaveAnime, animes = [] }) {
         </div>
 
         <div className="control">
-          <label htmlFor="year">Année</label>
+          <label htmlFor="year">{t("year")}</label>
           <input
             id="year"
             type="number"
@@ -95,7 +97,7 @@ export default function AnimeForm({ onSaveAnime, animes = [] }) {
         </div>
 
         <div className="control">
-          <label htmlFor="episodes">Nombre d'épisodes</label>
+          <label htmlFor="episodes">{t("episodes")}</label>
           <input
             id="episodes"
             type="number"
@@ -107,7 +109,7 @@ export default function AnimeForm({ onSaveAnime, animes = [] }) {
         </div>
 
         <div className="control">
-          <label htmlFor="rating">Note</label>
+          <label htmlFor="rating">{t("rating")}</label>
           <input
             id="rating"
             type="number"
@@ -122,7 +124,7 @@ export default function AnimeForm({ onSaveAnime, animes = [] }) {
         </div>
 
         <div className="control">
-          <label htmlFor="imageUrl">Image (URL)</label>
+          <label htmlFor="imageUrl">{t("image_url")}</label>
           <input
             id="imageUrl"
             type="url"
@@ -134,12 +136,12 @@ export default function AnimeForm({ onSaveAnime, animes = [] }) {
         </div>
 
         <div className="control">
-          <label htmlFor="synopsis">Synopsis</label>
+          <label htmlFor="synopsis">{t("synopsis")}</label>
           <textarea
             id="synopsis"
             name="synopsis"
             rows="4"
-            placeholder="Résumé de l'anime"
+            placeholder={t("synopsis_placeholder")}
             onChange={(e) => handleInputChange("synopsis", e.target.value)}
             value={enteredValues.synopsis}
             required
@@ -149,14 +151,14 @@ export default function AnimeForm({ onSaveAnime, animes = [] }) {
 
       <p className="form-actions">
         <button className="button" type="submit">
-          {id ? "Modifier" : "Ajouter"}
+          {id ? t("edit") : t("add")}
         </button>
         <button
           type="button"
           className="button button--cancel"
           onClick={() => navigate("/animes")}
         >
-          Annuler
+          {t("cancel")}
         </button>
       </p>
     </form>

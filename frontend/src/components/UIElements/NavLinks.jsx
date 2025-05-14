@@ -2,32 +2,34 @@ import { NavLink } from "react-router-dom";
 import { useContext } from "react";
 import { AuthContext } from "../../context/auth-context";
 import "./NavLinks.css";
+import { useTranslation } from "react-i18next";
 
 const NavLinks = () => {
   const auth = useContext(AuthContext);
+  const { t } = useTranslation();
 
   return (
     <ul className="nav-links">
       <li>
-        <NavLink to="/animes">ANIMES</NavLink>
+        <NavLink to="/animes">{t("animeLink")}</NavLink>
       </li>
 
       {auth.isLoggedIn && (
         <li>
-          <NavLink to="/favoris">FAVORIS</NavLink>
+          <NavLink to="/favoris">{t("favoritesLink")}</NavLink>
         </li>
       )}
 
       {!auth.isLoggedIn && (
         <li>
-          <NavLink to="/login">CONNEXION</NavLink>
+          <NavLink to="/login">{t("loginLink")}</NavLink>
         </li>
       )}
 
       {auth.isLoggedIn && (
         <li>
           <button onClick={auth.logout} className="nav-links__logout">
-            DÉCONNEXION
+            {t("logoutLink")}
           </button>
         </li>
       )}

@@ -6,11 +6,13 @@ import { useHttpClient } from "../hooks/http-hook";
 import ModalMessageErreur from "../components/UIElements/ModalMsgErreur";
 import Spinner from "../components/UIElements/LoadingSpinner";
 import AnimeForm from "../components/animeForm/AnimeForm";
+import { useTranslation } from "react-i18next";
 
 const AddAnime = () => {
   const auth = useContext(AuthContext);
   const navigate = useNavigate();
   const { sendRequest } = useHttpClient();
+  const { t } = useTranslation();
 
   const [isLoading, setIsLoading] = useState(false);
   const [error, setError] = useState(null);
@@ -39,7 +41,7 @@ const AddAnime = () => {
 
   return (
     <div className="add-anime-container">
-      <h2>Ajouter un Anime</h2>
+      <h2>{t("add_anime_title")}</h2>
       {isLoading && <Spinner />}
       <ModalMessageErreur message={error} onClose={clearError} />
       <AnimeForm onSaveAnime={handleSaveAnime} />

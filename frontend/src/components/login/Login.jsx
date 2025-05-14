@@ -1,12 +1,14 @@
 import { useState, useContext } from "react";
 import "./Login.css";
-import { Link, useNavigate } from "react-router-dom";
+import { useNavigate } from "react-router-dom";
 import { AuthContext } from "../../context/auth-context";
 import ModalMsgErreur from "../UIElements/ModalMsgErreur.jsx";
 import Spinner from "../UIElements/LoadingSpinner";
 import { useHttpClient } from "../../hooks/http-hook";
+import { useTranslation } from "react-i18next";
 
 export default function Login() {
+  const { t } = useTranslation();
   const navigate = useNavigate();
   const auth = useContext(AuthContext);
   const { isLoading, error, sendRequest, clearError } = useHttpClient();
@@ -47,11 +49,11 @@ export default function Login() {
       <ModalMsgErreur message={error} onClose={clearError} />
 
       <form onSubmit={authSubmitHandler} className="login-form">
-        <h2>Connexion</h2>
+        <h2>{t("login")}</h2>
 
         <div className="control-row">
           <div className="control no-margin">
-            <label htmlFor="username">Nom d'utilisateur</label>
+            <label htmlFor="username">{t("username")}</label>
             <input
               id="username"
               type="text"
@@ -63,7 +65,7 @@ export default function Login() {
           </div>
 
           <div className="control no-margin">
-            <label htmlFor="password">Mot de passe</label>
+            <label htmlFor="password">{t("password")}</label>
             <input
               id="password"
               type="password"
@@ -77,7 +79,7 @@ export default function Login() {
 
         <p className="form-actions">
           <button className="button" type="submit">
-            Se connecter
+            {t("loginFunction")}
           </button>
         </p>
       </form>

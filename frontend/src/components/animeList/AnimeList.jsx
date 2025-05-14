@@ -3,10 +3,12 @@ import Card from "../card/Card";
 import { useContext } from "react";
 import { AuthContext } from "../../context/auth-context";
 import { Link } from "react-router-dom";
+import { useTranslation } from "react-i18next";
 import "./AnimeList.css";
 
 const AnimeList = (props) => {
   const auth = useContext(AuthContext);
+  const { t } = useTranslation();
 
   const deleteAnimeHandler = (animeId) => {
     props.onDelete(animeId);
@@ -15,7 +17,7 @@ const AnimeList = (props) => {
   if (!props.items || props.items.length === 0) {
     return (
       <div className="box">
-        <Card>Aucun anime trouvé !</Card>
+        <Card>{t("no_anime_found")}</Card>
       </div>
     );
   }
@@ -25,7 +27,7 @@ const AnimeList = (props) => {
       {auth.isLoggedIn && !props.isFavorite && (
         <div className="box">
           <Link to="/animes/add" className="button-add">
-            Ajouter un Anime
+            {t("add_anime")}
           </Link>
         </div>
       )}

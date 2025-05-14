@@ -5,8 +5,10 @@ import { AuthContext } from "../../context/auth-context";
 import Modal from "../modal/Modal";
 import "./AnimeCard.css";
 import { useHttpClient } from "../../hooks/http-hook";
+import { useTranslation } from "react-i18next";
 
 const AnimeCard = (props) => {
+  const { t } = useTranslation();
   const auth = useContext(AuthContext);
   const [showModal, setShowModal] = useState(false);
   const [isFavorite, setIsFavorite] = useState(false);
@@ -81,8 +83,8 @@ const AnimeCard = (props) => {
     <>
       {showModal && (
         <Modal
-          title="Supprimer l'anime"
-          message="Êtes-vous sûr de vouloir supprimer cet anime ? Cette action est irréversible."
+          title={t("delete")}
+          message={t("confirmMsg")}
           onConfirm={confirmDeleteHandler}
           onCancel={cancelDeleteHandler}
         />
@@ -96,17 +98,17 @@ const AnimeCard = (props) => {
           <div className="anime-item__info">
             <h3>{props.title}</h3>
             <p>
-              <strong>Studio :</strong> {props.studio}
+              <strong>{t("studioOnCard")}</strong> {props.studio}
             </p>
             <p>
-              <strong>Année :</strong> {props.year}
+              <strong>{t("yearOnCard")}</strong> {props.year}
             </p>
             <p>
-              <strong>Note :</strong> {props.rating} / 5
+              <strong>{t("ratingOnCard")}</strong> {props.rating} / 5
             </p>
             {props.synopsis && (
               <p className="anime-synopsis">
-                <strong>Synopsis :</strong> {props.synopsis}
+                <strong>{t("synopsisOnCard")}</strong> {props.synopsis}
               </p>
             )}
           </div>
@@ -118,16 +120,16 @@ const AnimeCard = (props) => {
                   className="button-delete"
                   onClick={() => props.onRemove(props.id)}
                 >
-                  Retirer
+                  {t("remove")}
                 </button>
               ) : (
                 <>
                   <Link to={`/animes/edit/${props.id}`} className="button-edit">
-                    Modifier
+                    {t("edit")}
                   </Link>
 
                   <button className="button-delete" onClick={showDeleteHandler}>
-                    Supprimer
+                    {t("delete")}
                   </button>
 
                   <button
@@ -136,7 +138,7 @@ const AnimeCard = (props) => {
                     }`}
                     onClick={isFavorite ? retirerDesFavoris : ajouterAuxFavoris}
                   >
-                    {isFavorite ? "❤️ Retirer" : "🤍 Favori"}
+                    {isFavorite ? "❤️ " + t("cancel") : "🤍 " + t("favorites")}
                   </button>
                 </>
               )}
