@@ -9,7 +9,6 @@ const registerUser = async (req, res, next) => {
   try {
     existingUser = await User.findOne({ username: username });
   } catch (err) {
-    console.log(err);
     const error = new errorHandler(
       "Enregistrement échoué, veuillez réessayer plus tard.",
       500
@@ -17,7 +16,6 @@ const registerUser = async (req, res, next) => {
     return next(error);
   }
 
-  console.log("existingUser", existingUser);
   if (existingUser) {
     const error = new errorHandler(
       "Un utilisateur avec ce nom existe déjà.",
@@ -32,8 +30,6 @@ const registerUser = async (req, res, next) => {
     animes,
     favoris,
   });
-
-  console.log("createdUser", createdUser);
 
   try {
     await createdUser.save();
@@ -55,7 +51,6 @@ const login = async (req, res, next) => {
   try {
     existingUser = await User.findOne({ username });
   } catch (err) {
-    console.error(err);
     const error = new errorHandler(
       "Échec de connexion, veuillez réessayer plus tard.",
       500
@@ -118,8 +113,6 @@ const getUserFavorites = async (req, res, next) => {
 const addFavori = async (req, res, next) => {
   const userId = req.params.uid;
   const animeId = req.params.animeId;
-
-  console.log("AJOUT FAVORI :", userId, animeId);
 
   try {
     const user = await User.findById(userId);

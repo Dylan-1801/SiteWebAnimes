@@ -7,7 +7,6 @@ import User from "../models/user.js";
 const createAnime = async (req, res, next) => {
   const validationErrors = validationResult(req);
   if (!validationErrors.isEmpty()) {
-    console.log(validationErrors);
     return next(
       new errorHandler("données saisies invalides, valider votre payload", 422)
     );
@@ -78,7 +77,6 @@ const getAnimesById = async (req, res, next) => {
   try {
     anime = await Anime.findById(animeId);
   } catch (e) {
-    console.log(e);
     const err = new errorHandler("Une erreur BD est survenue", 500);
     return next(err);
   }

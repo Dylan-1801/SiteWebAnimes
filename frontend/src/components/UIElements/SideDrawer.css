@@ -10,7 +10,3 @@
   transition: left 0.3s ease-out;
   padding: 2rem 1rem;
 }
-
-.side-drawer.open {
-  left: 0;
-}

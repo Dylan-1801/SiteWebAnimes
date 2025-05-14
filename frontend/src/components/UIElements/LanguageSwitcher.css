@@ -1,16 +1,30 @@
-select {
-  padding: 4px 8px;
-  border-radius: 4px;
-  margin: 1rem;
+.language-switcher {
+  display: flex;
+  gap: 0.5rem;
+  justify-content: center;
+  align-items: center;
+  margin: 1rem 0;
+}
+
+.language-switcher button {
+  padding: 0.5rem 1rem;
+  font-size: 1rem;
   font-weight: bold;
+  border: 1px solid #ccc;
+  border-radius: 6px;
+  background-color: #f9f9f9;
+  color: #333;
+  cursor: pointer;
+  transition: background-color 0.3s, color 0.3s;
 }
-select:focus {
-  outline: none;
-  border: 2px solid #007bff;
+
+.language-switcher button:hover {
+  background-color: #4d8eff;
+  color: white;
 }
-select:hover {
-  background-color: #f0f0f0;
-}
-select:active {
-  background-color: #e0e0e0;
+
+.language-switcher button:disabled {
+  background-color: #ddd;
+  color: #aaa;
+  cursor: not-allowed;
 }
