@@ -1,0 +1,4 @@
+{
+  "greeting": "Hey there!",
+  "dateExample": "Today is {{date}}"
+}
