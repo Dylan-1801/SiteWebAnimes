@@ -10,6 +10,7 @@ i18n
     lng: "fr",
     fallbackLng: "en",
     debug: true,
+    supportedLngs: ["fr", "fr-CA", "en", "es"],
     interpolation: {
       escapeValue: false,
     },

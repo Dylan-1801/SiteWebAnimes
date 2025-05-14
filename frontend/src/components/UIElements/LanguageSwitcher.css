@@ -1,0 +1,16 @@
+select {
+  padding: 4px 8px;
+  border-radius: 4px;
+  margin: 1rem;
+  font-weight: bold;
+}
+select:focus {
+  outline: none;
+  border: 2px solid #007bff;
+}
+select:hover {
+  background-color: #f0f0f0;
+}
+select:active {
+  background-color: #e0e0e0;
+}

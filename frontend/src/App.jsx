@@ -12,6 +12,7 @@ import UpdateAnime from "./Containers/UpdateAnime";
 import Favoris from "./Containers/Favoris";
 import Auth from "./Containers/Auth";
 import { AuthContext } from "./context/auth-context";
+import LanguageSwitcher from "./components/UIElements/LanguageSwitcher";
 
 // Routes pour utilisateur connecté
 const routerLogin = createBrowserRouter([
@@ -69,6 +70,9 @@ const App = () => {
           logout: logout,
         }}
       >
+        <div className="language-container">
+          <LanguageSwitcher />
+        </div>
         <RouterProvider router={routerLogin} />
       </AuthContext.Provider>
     );
@@ -83,6 +87,9 @@ const App = () => {
           logout: logout,
         }}
       >
+        <div className="language-container">
+          <LanguageSwitcher />
+        </div>
         <RouterProvider router={router} />
       </AuthContext.Provider>
     );
