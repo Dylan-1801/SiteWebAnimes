@@ -44,9 +44,22 @@ const AnimeCard = (props) => {
     setShowModal(false);
   };
 
-  const confirmDeleteHandler = () => {
-    props.onDelete(props.id);
-    setShowModal(false);
+  const confirmDeleteHandler = async () => {
+    try {
+      await sendRequest(
+        `http://localhost:5000/api/animes/${props.id}`,
+        "DELETE",
+        null,
+        {
+          Authorization: "Bearer " + auth.token,
+        }
+      );
+
+      props.onDelete(props.id); // si la suppression est réussie, supprimer cote client
+      setShowModal(false);
+    } catch (err) {
+      console.error("Erreur lors de la suppression :", err);
+    }
   };
 
   return (
@@ -78,10 +91,7 @@ const AnimeCard = (props) => {
             </p>
             {props.synopsis && (
               <p className="anime-synopsis">
-                <strong>Synopsis :</strong>{" "}
-                {props.synopsis.length > 100
-                  ? props.synopsis.slice(0, 100) + "..."
-                  : props.synopsis}
+                <strong>Synopsis :</strong> {props.synopsis}
               </p>
             )}
           </div>
