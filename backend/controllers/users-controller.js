@@ -1,6 +1,7 @@
 import jwt from "jsonwebtoken";
 import errorHandler from "../handlers/error-handler.js";
 import User from "../models/user.js";
+import Anime from "../models/anime.js";
 
 const registerUser = async (req, res, next) => {
   const { username, password, animes, favoris } = req.body;
@@ -113,44 +114,68 @@ const getUserFavorites = async (req, res, next) => {
   });
 };
 
-// Ajouter/retirer un anime des favoris d'un utilisateur
-const updateFavoriteAnime = async (req, res, next) => {
+// Ajouter un anime aux favoris d'un utilisateur
+const addFavori = async (req, res, next) => {
   const userId = req.params.uid;
-  const { animeId } = req.body;
+  const animeId = req.params.animeId;
 
-  if (req.userData.userId !== userId) {
-    return res.status(403).json({ message: "Action non autorisée." });
-  }
+  console.log("AJOUT FAVORI :", userId, animeId);
 
-  let user;
   try {
-    user = await User.findById(userId);
+    const user = await User.findById(userId);
+    if (!user) {
+      const error = new errorHandler("Utilisateur non trouvé.", 404);
+      return next(error);
+    }
+
+    const animeExists = await Anime.exists({ _id: animeId });
+    if (!animeExists) {
+      const error = new errorHandler("Anime non trouvé.", 404);
+      return next(error);
+    }
+
+    if (!user.favoris.includes(animeId)) {
+      user.favoris.push(animeId);
+      await user.save();
+    }
+
+    res.status(201).json({ message: "Anime ajouté aux favoris." });
   } catch (err) {
-    return next(
-      new Error("Erreur lors de la récupération de l'utilisateur."),
+    console.error(err);
+    const error = new errorHandler(
+      "Enregistrement échoué, veuillez réessayer plus tard.",
       500
     );
+    return next(error);
   }
-
-  if (!user) {
-    return next(new Error("Utilisateur non trouvé."), 404);
-  }
-
-  const isFavorite = user.favoris.includes(animeId);
-
-  if (isFavorite) {
-    user.favoris.pull(animeId);
-  } else {
-    user.favoris.push(animeId);
-  }
+};
+// Retirer un anime des favoris d'un utilisateur
+const removeFavori = async (req, res, next) => {
+  const userId = req.params.uid;
+  const animeId = req.params.animeId;
 
   try {
-    await user.save();
-  } catch (err) {
-    return next(new Error("Échec de la mise à jour des favoris."), 500);
-  }
+    const user = await User.findById(userId);
+    if (!user) {
+      const error = new errorHandler("Utilisateur non trouvé.", 404);
+      return next(error);
+    }
 
-  res.status(200).json({ message: "Favoris mis à jour." });
+    user.favoris.pull(animeId);
+    await user.save();
+
+    res.status(200).json({ message: "Anime retiré des favoris." });
+  } catch (err) {
+    console.error(err);
+    const error = new errorHandler("Impossible de retirer des favoris.", 500);
+    return next(error);
+  }
 };
 
-export default { registerUser, login, getUserFavorites, updateFavoriteAnime };
+export default {
+  registerUser,
+  login,
+  getUserFavorites,
+  removeFavori,
+  addFavori,
+};

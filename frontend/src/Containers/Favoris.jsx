@@ -9,6 +9,7 @@ const Favoris = () => {
   const auth = useContext(AuthContext);
   const { isLoading, error, sendRequest, clearError } = useHttpClient();
   const [favorites, setFavorites] = useState([]);
+  const [messageConfirmation, setMessageConfirmation] = useState(null);
 
   useEffect(() => {
     const fetchFavorites = async () => {
@@ -30,11 +31,40 @@ const Favoris = () => {
     fetchFavorites();
   }, [sendRequest, auth.userId, auth.token]);
 
+  const handleRemove = async (animeId) => {
+    try {
+      await sendRequest(
+        `http://localhost:5000/api/users/${auth.userId}/favoris/${animeId}`,
+        "DELETE",
+        null,
+        {
+          Authorization: "Bearer " + auth.token,
+        }
+      );
+
+      setFavorites((prevFavorites) =>
+        prevFavorites.filter((anime) => anime.id !== animeId)
+      );
+
+      // Afficher message temporaire
+      setMessageConfirmation("Anime retiré des favoris.");
+      // Masquer le message après 3 secondes
+      setTimeout(() => {
+        setMessageConfirmation(null);
+      }, 3000);
+    } catch (err) {
+      console.error("Erreur lors du retrait du favori :", err);
+    }
+  };
+
   return (
     <>
       {isLoading && <Spinner />}
       <ModalMessageErreur message={error} onClose={clearError} />
-      <AnimeList items={favorites} />
+      {messageConfirmation && (
+        <div className="confirmation-message">{messageConfirmation}</div>
+      )}
+      <AnimeList items={favorites} onRemove={handleRemove} isFavorite={true} />
     </>
   );
 };

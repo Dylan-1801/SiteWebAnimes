@@ -19,20 +19,35 @@ const AnimeCard = (props) => {
     }
   }, [props.favorites, props.id]);
 
-  const toggleFavoriteHandler = async () => {
+  const ajouterAuxFavoris = async () => {
     try {
       await sendRequest(
-        `http://localhost:5000/api/users/${auth.userId}/favoris`,
-        "PATCH",
-        JSON.stringify({ animeId: props.id }),
+        `http://localhost:5000/api/users/${auth.userId}/favoris/${props.id}`,
+        "POST",
+        null,
         {
-          "Content-Type": "application/json",
           Authorization: "Bearer " + auth.token,
         }
       );
-      setIsFavorite((prev) => !prev);
+      setIsFavorite(true);
     } catch (err) {
       console.error("Erreur lors de l'ajout aux favoris", err);
+    }
+  };
+
+  const retirerDesFavoris = async () => {
+    try {
+      await sendRequest(
+        `http://localhost:5000/api/users/${auth.userId}/favoris/${props.id}`,
+        "DELETE",
+        null,
+        {
+          Authorization: "Bearer " + auth.token,
+        }
+      );
+      setIsFavorite(false);
+    } catch (err) {
+      console.error("Erreur lors du retrait des favoris", err);
     }
   };
 
@@ -98,21 +113,33 @@ const AnimeCard = (props) => {
 
           {auth.isLoggedIn && (
             <div className="anime-item__actions">
-              <Link to={`/animes/edit/${props.id}`} className="button-edit">
-                Modifier
-              </Link>
+              {props.isFavorite ? (
+                <button
+                  className="button-delete"
+                  onClick={() => props.onRemove(props.id)}
+                >
+                  Retirer
+                </button>
+              ) : (
+                <>
+                  <Link to={`/animes/edit/${props.id}`} className="button-edit">
+                    Modifier
+                  </Link>
 
-              <button className="button-delete" onClick={showDeleteHandler}>
-                Supprimer
-              </button>
-              <button
-                className={`button-favorite ${
-                  isFavorite ? "favori-actif" : ""
-                }`}
-                onClick={toggleFavoriteHandler}
-              >
-                {isFavorite ? "❤️ Retirer" : "🤍 Favori"}
-              </button>
+                  <button className="button-delete" onClick={showDeleteHandler}>
+                    Supprimer
+                  </button>
+
+                  <button
+                    className={`button-favorite ${
+                      isFavorite ? "favori-actif" : ""
+                    }`}
+                    onClick={isFavorite ? retirerDesFavoris : ajouterAuxFavoris}
+                  >
+                    {isFavorite ? "❤️ Retirer" : "🤍 Favori"}
+                  </button>
+                </>
+              )}
             </div>
           )}
         </Card>

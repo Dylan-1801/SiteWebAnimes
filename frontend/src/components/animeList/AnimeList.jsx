@@ -22,7 +22,7 @@ const AnimeList = (props) => {
 
   return (
     <div>
-      {auth.isLoggedIn && (
+      {auth.isLoggedIn && !props.isFavorite && (
         <div className="box">
           <Link to="/animes/add" className="button-add">
             Ajouter un Anime
@@ -42,6 +42,8 @@ const AnimeList = (props) => {
             rating={anime.rating}
             synopsis={anime.synopsis}
             onDelete={deleteAnimeHandler}
+            onRemove={props.onRemove}
+            isFavorite={props.isFavorite}
           />
         ))}
       </ul>

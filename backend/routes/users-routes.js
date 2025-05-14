@@ -14,7 +14,14 @@ router.post("/login", usersController.login);
 // Récupère les animes favoris d'un utilisateur
 router.get("/:uid/favoris", checkAuth, usersController.getUserFavorites);
 
-// Met à jour les favoris d'un utilisateur
-router.patch("/:uid/favoris", checkAuth, usersController.updateFavoriteAnime);
+// Ajouter un anime aux favoris
+router.post("/:uid/favoris/:animeId", checkAuth, usersController.addFavori);
+
+// Retirer un anime des favori
+router.delete(
+  "/:uid/favoris/:animeId",
+  checkAuth,
+  usersController.removeFavori
+);
 
 export default router;
