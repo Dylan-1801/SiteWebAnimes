@@ -39,6 +39,7 @@ const AnimeList = (props) => {
             id={anime.id}
             imageUrl={anime.imageUrl}
             title={anime.title}
+            episodes={anime.episodes}
             studio={anime.studio}
             year={anime.year}
             rating={anime.rating}

@@ -98,6 +98,9 @@ const AnimeCard = (props) => {
           <div className="anime-item__info">
             <h3>{props.title}</h3>
             <p>
+              <strong>{t("episodesOnCard")}</strong> {props.episodes}
+            </p>
+            <p>
               <strong>{t("studioOnCard")}</strong> {props.studio}
             </p>
             <p>
