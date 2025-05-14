@@ -1,4 +1,16 @@
 {
-  "greeting": "Bonjour!",
-  "dateExample": "Aujourd'hui, nous sommes le {{date}}"
+  "modify": "Modifier",
+  "delete": "Supprimer",
+  "favorites": "Favoris",
+  "cancel": "Annuler",
+  "confirm": "Confirmer",
+  "save": "Enregistrer",
+  "add": "Ajouter",
+  "logout": "Déconnexion",
+  "login": "Connexion",
+  "password": "Mot de passe",
+  "username": "Nom d'utilisateur",
+  "error": {
+    "not_found": "Page non trouvée"
+  }
 }
