@@ -1,9 +1,11 @@
 import { useState, useEffect } from "react";
 import { useParams } from "react-router-dom";
 import "./AnimeForm.css";
+import { useNavigate } from "react-router-dom";
 
 export default function AnimeForm({ onSaveAnime, animes = [] }) {
   const { id } = useParams();
+  const navigate = useNavigate();
 
   const [enteredValues, setEnteredValues] = useState({
     title: "",
@@ -148,6 +150,13 @@ export default function AnimeForm({ onSaveAnime, animes = [] }) {
       <p className="form-actions">
         <button className="button" type="submit">
           {id ? "Modifier" : "Ajouter"}
+        </button>
+        <button
+          type="button"
+          className="button button--cancel"
+          onClick={() => navigate("/animes")}
+        >
+          Annuler
         </button>
       </p>
     </form>

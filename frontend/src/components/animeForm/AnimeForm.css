@@ -77,3 +77,13 @@
   color: #333;
   margin-left: 1rem;
 }
+
+.button--cancel {
+  margin-left: 12px;
+  background-color: #ccc;
+  color: #333;
+}
+
+.button--cancel:hover {
+  background-color: #bbb;
+}
