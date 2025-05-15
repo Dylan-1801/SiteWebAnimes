@@ -4,6 +4,8 @@ import { AuthContext } from "../../context/auth-context";
 import "./NavLinks.css";
 import { useTranslation } from "react-i18next";
 
+// affoche les liens de navigation et dirige vers les pages correspondantes
+// on utilise le contexte AuthContext pour savoir si l'utilisateur est connecté ou non
 const NavLinks = () => {
   const auth = useContext(AuthContext);
   const { t } = useTranslation();

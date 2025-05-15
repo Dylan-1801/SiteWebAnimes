@@ -19,6 +19,8 @@ export default function AnimeForm({ onSaveAnime, animes = [] }) {
     synopsis: "",
   });
 
+  // si l'id existe, on cherche l'anime dans le tableau d'animes
+  // et on remplit le formulaire avec les valeurs de l'anime
   useEffect(() => {
     if (id && animes.length > 0) {
       const existingAnime = animes.find((anime) => anime.id === id);
@@ -36,6 +38,7 @@ export default function AnimeForm({ onSaveAnime, animes = [] }) {
     }
   }, [id, animes]);
 
+  // Fonction pour gérer les changements d'input
   const handleInputChange = (identifier, value) => {
     setEnteredValues((prevValues) => ({
       ...prevValues,
@@ -48,12 +51,13 @@ export default function AnimeForm({ onSaveAnime, animes = [] }) {
     }));
   };
 
+  // Fonction pour gérer la soumission du formulaire
   const animeSubmitHandler = (event) => {
     event.preventDefault();
-    const animeData = {
+    const animeData = { // on crée un objet animeData
       ...enteredValues,
     };
-    onSaveAnime(animeData);
+    onSaveAnime(animeData); // on appelle la fonction onSaveAnime avec les données de l'anime
   };
 
   return (

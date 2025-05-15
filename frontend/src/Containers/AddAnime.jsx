@@ -8,6 +8,7 @@ import Spinner from "../components/UIElements/LoadingSpinner";
 import AnimeForm from "../components/animeForm/AnimeForm";
 import { useTranslation } from "react-i18next";
 
+// Permet d'ajouter un nouvel anime
 const AddAnime = () => {
   const auth = useContext(AuthContext);
   const navigate = useNavigate();
@@ -19,6 +20,8 @@ const AddAnime = () => {
 
   const clearError = () => setError(null);
 
+  // Fonction pour gérer l'enregistrement d'un nouvel anime
+  // lorsque l'utilisateur soumet le formulaire
   const handleSaveAnime = async (animeData) => {
     try {
       setIsLoading(true);

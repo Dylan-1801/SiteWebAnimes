@@ -5,6 +5,8 @@ import SideDrawer from "./SideDrawer";
 import Backdrop from "../UIElements/Backdrop";
 import "./MainNavigation.css";
 
+// pour afficher la barre de navigation principale
+// on utilise un state pour savoir si le menu est ouvert ou fermé
 const MainNavigation = () => {
   const [drawerIsOpen, setDrawerIsOpen] = useState(false);
 

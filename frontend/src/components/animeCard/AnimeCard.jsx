@@ -21,6 +21,7 @@ const AnimeCard = (props) => {
     }
   }, [props.favorites, props.id]);
 
+  // Si l'utilisateur est connecté, on peut ajouter des favoris
   const ajouterAuxFavoris = async () => {
     try {
       await sendRequest(
@@ -37,6 +38,7 @@ const AnimeCard = (props) => {
     }
   };
 
+  // Si l'utilisateur est connecté, on peut retirer des favoris
   const retirerDesFavoris = async () => {
     try {
       await sendRequest(
@@ -53,14 +55,18 @@ const AnimeCard = (props) => {
     }
   };
 
+  // Si l'utilisateur est connecté, on peut supprimer un anime avec la modal
   const showDeleteHandler = () => {
     setShowModal(true);
   };
 
+  // Si l'utilisateur est connecté, on peut annuler la suppression sur la modal
   const cancelDeleteHandler = () => {
     setShowModal(false);
   };
 
+  // Si l'utilisateur est connecté, on peut supprimer un anime
+  // Si la suppression est réussie, on supprime l'anime côté client (confirmation de suppression dans la modal)
   const confirmDeleteHandler = async () => {
     try {
       await sendRequest(

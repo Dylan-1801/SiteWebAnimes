@@ -5,6 +5,8 @@ import Spinner from "../components/UIElements/LoadingSpinner";
 import ModalMessageErreur from "../components/UIElements/ModalMsgErreur";
 import AnimeList from "../components/animeList/AnimeList";
 
+// Permet d'afficher la liste des animes favoris de l'utilisateur
+// Utilise le contexte AuthContext pour récupérer seulement si l'utilisateur connecté
 const Favoris = () => {
   const auth = useContext(AuthContext);
   const { isLoading, error, sendRequest, clearError } = useHttpClient();
@@ -12,6 +14,7 @@ const Favoris = () => {
   const [messageConfirmation, setMessageConfirmation] = useState(null);
 
   useEffect(() => {
+    // Fonction pour récupérer les favoris de l'utilisateur
     const fetchFavorites = async () => {
       try {
         const responseData = await sendRequest(
@@ -31,6 +34,7 @@ const Favoris = () => {
     fetchFavorites();
   }, [sendRequest, auth.userId, auth.token]);
 
+  // Fonction pour gérer la suppression d'un anime des favoris
   const handleRemove = async (animeId) => {
     try {
       await sendRequest(

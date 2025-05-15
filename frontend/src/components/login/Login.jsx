@@ -13,11 +13,13 @@ export default function Login() {
   const auth = useContext(AuthContext);
   const { isLoading, error, sendRequest, clearError } = useHttpClient();
 
+  // State pour gérer les valeurs entrées par l'utilisateur
   const [enteredValues, setEnteredValues] = useState({
     username: "",
     password: "",
   });
 
+  // Fonction pour gérer les changements d'input
   const handleInputChange = (identifier, value) => {
     setEnteredValues((prevValue) => ({
       ...prevValue,
@@ -25,6 +27,7 @@ export default function Login() {
     }));
   };
 
+  // Fonction pour gérer la soumission du formulaire de connexion
   const authSubmitHandler = async (event) => {
     event.preventDefault();
     try {
@@ -36,8 +39,8 @@ export default function Login() {
           Authorization: "Bearer " + auth.token,
         }
       );
-      auth.login(response.userId, response.token);
-      navigate("/animes");
+      auth.login(response.userId, response.token); // on appelle la fonction login du contexte AuthContext avec les données de l'utilisateur
+      navigate("/animes"); // Redirection vers la page des animes
     } catch (err) {
       console.error(err);
     }

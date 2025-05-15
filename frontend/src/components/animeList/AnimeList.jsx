@@ -10,10 +10,13 @@ const AnimeList = (props) => {
   const auth = useContext(AuthContext);
   const { t } = useTranslation();
 
+  // Fonction pour gérer la suppression d'un anime
+  // Cette fonction est appelée lorsque l'utilisateur clique sur le bouton de suppression
   const deleteAnimeHandler = (animeId) => {
     props.onDelete(animeId);
   };
-
+  // S'il n'y a pas d'animes à afficher, on affiche un message
+  // Sinon, on affiche la liste des animes
   if (!props.items || props.items.length === 0) {
     return (
       <div className="box">

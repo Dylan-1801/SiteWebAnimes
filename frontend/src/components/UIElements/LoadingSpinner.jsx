@@ -1,6 +1,8 @@
 import React from "react";
 import "./LoadingSpinner.css";
 
+// composant de chargement
+// utilisé pour afficher un spinner pendant le chargement des données
 const Spinner = () => (
   <div
     style={{

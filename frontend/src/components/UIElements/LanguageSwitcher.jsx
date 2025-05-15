@@ -1,6 +1,7 @@
 import { useTranslation } from "react-i18next";
 import "./LanguageSwitcher.css";
 
+// fonction pour changer la langue de l'application
 function LanguageSwitcher() {
   const { i18n } = useTranslation();
   const currentLang = i18n.language;

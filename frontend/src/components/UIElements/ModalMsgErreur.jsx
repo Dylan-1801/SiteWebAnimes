@@ -1,5 +1,6 @@
 import "./ModalMsgErreur.css";
 
+// affiche un message d'erreur dans une modale
 const ModalMessageErreur = ({ message, onClose }) => {
   if (!message) return null;
 
