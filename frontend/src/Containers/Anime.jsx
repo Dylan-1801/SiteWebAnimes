@@ -12,7 +12,9 @@ const Animes = () => {
     const fetchAnimes = async () => {
       try {
         setIsLoading(true);
-        const response = await fetch("http://localhost:5000/api/animes");
+        const response = await fetch(
+          import.meta.env.VITE_BACKEND_URL + "animes/"
+        );
         const responseData = await response.json();
 
         if (!response.ok) {

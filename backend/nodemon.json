@@ -1,0 +1,6 @@
+{
+  "env": {
+    "PORT": 5000,
+    "MONGODB_URI": "mongodb+srv://Dylan1801:Kurokuro200118@cluster420momo.3sdip3y.mongodb.net/projetSynthese?retryWrites=true&w=majority&appName=Cluster420Momo"
+  }
+}

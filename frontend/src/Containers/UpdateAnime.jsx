@@ -19,7 +19,7 @@ export default function UpdateAnime() {
     const fetchAnime = async () => {
       try {
         const responseData = await sendRequest(
-          `http://localhost:5000/api/animes/${id}`
+          `${import.meta.env.VITE_BACKEND_URL}animes/${id}`
         );
         setAnimeSelected(responseData.anime);
       } catch (err) {
@@ -34,7 +34,7 @@ export default function UpdateAnime() {
   const handleUpdateAnime = async (updatedAnime) => {
     try {
       await sendRequest(
-        `http://localhost:5000/api/animes/${id}`,
+        `${import.meta.env.VITE_BACKEND_URL}animes/${id}`,
         "PATCH",
         JSON.stringify(updatedAnime),
         {

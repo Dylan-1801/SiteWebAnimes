@@ -1,0 +1,292 @@
+{
+	"info": {
+		"_postman_id": "07ecfa5b-f7fb-445e-b7a1-25117f535686",
+		"name": "projetSynthése",
+		"schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+		"_exporter_id": "43047917"
+	},
+	"item": [
+		{
+			"name": "api/users",
+			"item": [
+				{
+					"name": "Inscription (USER)",
+					"request": {
+						"method": "POST",
+						"header": [],
+						"body": {
+							"mode": "raw",
+							"raw": "{\r\n    \"username\" : \"Dylan\",\r\n    \"password\" : \"dylan\",\r\n    \"animes\": [],\r\n    \"favoris\": []\r\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "{{hostname}}/api/users/register",
+							"host": [
+								"{{hostname}}"
+							],
+							"path": [
+								"api",
+								"users",
+								"register"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Connexion (USER)",
+					"request": {
+						"method": "POST",
+						"header": [],
+						"body": {
+							"mode": "raw",
+							"raw": "{\r\n    \"username\": \"Dylan\",\r\n    \"password\": \"dylan\"\r\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "{{hostname}}/api/users/login",
+							"host": [
+								"{{hostname}}"
+							],
+							"path": [
+								"api",
+								"users",
+								"login"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Supprimer Favoris",
+					"request": {
+						"method": "DELETE",
+						"header": [
+							{
+								"key": "Authorization",
+								"value": "Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ1c2VySWQiOiI2ODIwZjBlNGU2ZTc0M2NkMTBkOWY3ZTMiLCJ1c2VybmFtZSI6IkR5bGFuIiwiaWF0IjoxNzQ3MjA5Mjc1LCJleHAiOjE3NDcyMTI4NzV9.H1pIfYb7je8MSyYi_ZBw2kfNd664M_9fGyTrDS8QUpk",
+								"type": "text"
+							}
+						],
+						"url": {
+							"raw": "{{hostname}}/api/users/6820f0e4e6e743cd10d9f7e3/favoris/6820fd2be6e743cd10d9f7f5",
+							"host": [
+								"{{hostname}}"
+							],
+							"path": [
+								"api",
+								"users",
+								"6820f0e4e6e743cd10d9f7e3",
+								"favoris",
+								"6820fd2be6e743cd10d9f7f5"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Add Favoris",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Authorization",
+								"value": "Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ1c2VySWQiOiI2ODIwZjBlNGU2ZTc0M2NkMTBkOWY3ZTMiLCJ1c2VybmFtZSI6IkR5bGFuIiwiaWF0IjoxNzQ3MjA5Mjc1LCJleHAiOjE3NDcyMTI4NzV9.H1pIfYb7je8MSyYi_ZBw2kfNd664M_9fGyTrDS8QUpk",
+								"type": "text"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\r\n    \"username\": \"Dylan\",\r\n    \"password\": \"dylan\"\r\n}"
+						},
+						"url": {
+							"raw": "{{hostname}}/api/users/6820f0e4e6e743cd10d9f7e3/favoris/6820fd2be6e743cd10d9f7f5",
+							"host": [
+								"{{hostname}}"
+							],
+							"path": [
+								"api",
+								"users",
+								"6820f0e4e6e743cd10d9f7e3",
+								"favoris",
+								"6820fd2be6e743cd10d9f7f5"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Get Favoris",
+					"request": {
+						"method": "GET",
+						"header": [
+							{
+								"key": "Authorization",
+								"value": "Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ1c2VySWQiOiI2ODIwZjBlNGU2ZTc0M2NkMTBkOWY3ZTMiLCJ1c2VybmFtZSI6IkR5bGFuIiwiaWF0IjoxNzQ3MjA5Mjc1LCJleHAiOjE3NDcyMTI4NzV9.H1pIfYb7je8MSyYi_ZBw2kfNd664M_9fGyTrDS8QUpk",
+								"type": "text"
+							}
+						],
+						"url": {
+							"raw": "{{hostname}}/api/users/6820f0e4e6e743cd10d9f7e3/favoris",
+							"host": [
+								"{{hostname}}"
+							],
+							"path": [
+								"api",
+								"users",
+								"6820f0e4e6e743cd10d9f7e3",
+								"favoris"
+							]
+						}
+					},
+					"response": []
+				}
+			]
+		},
+		{
+			"name": "api/animes",
+			"item": [
+				{
+					"name": "Add Anime",
+					"request": {
+						"auth": {
+							"type": "bearer",
+							"bearer": [
+								{
+									"key": "token",
+									"value": "",
+									"type": "string"
+								}
+							]
+						},
+						"method": "POST",
+						"header": [
+							{
+								"key": "Authorization",
+								"value": "Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ1c2VySWQiOiI2ODIwZjBlNGU2ZTc0M2NkMTBkOWY3ZTMiLCJ1c2VybmFtZSI6IkR5bGFuIiwiaWF0IjoxNzQ3MjA5Mjc1LCJleHAiOjE3NDcyMTI4NzV9.H1pIfYb7je8MSyYi_ZBw2kfNd664M_9fGyTrDS8QUpk",
+								"type": "text"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": " {\r\n     \"title\": \"Jujutsu Kaisen\",\r\n    \"synopsis\":\r\n      \"Un étudiant est possédé par un esprit maléfique mais rejoint une école d'exorcistes pour combattre les malédictions.\",\r\n    \"studio\": \"MAPPA\",\r\n    \"year\": 2020,\r\n    \"episodes\": 24,\r\n    \"imageUrl\":\r\n      \"https://upload.wikimedia.org/wikipedia/en/3/3e/Jujutsu_Kaisen_volume_1_cover.jpg\",\r\n    \"rating\": 4.7\r\n  }\r\n",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "{{hostname}}/api/animes/",
+							"host": [
+								"{{hostname}}"
+							],
+							"path": [
+								"api",
+								"animes",
+								""
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Get All Animes",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{hostname}}/api/animes/",
+							"host": [
+								"{{hostname}}"
+							],
+							"path": [
+								"api",
+								"animes",
+								""
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Get Anime (ID)",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{hostname}}/api/animes/6820fd2be6e743cd10d9f7f5",
+							"host": [
+								"{{hostname}}"
+							],
+							"path": [
+								"api",
+								"animes",
+								"6820fd2be6e743cd10d9f7f5"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "MAJ Anime",
+					"request": {
+						"method": "PATCH",
+						"header": [
+							{
+								"key": "Authorization",
+								"value": "Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ1c2VySWQiOiI2ODIwZjBlNGU2ZTc0M2NkMTBkOWY3ZTMiLCJ1c2VybmFtZSI6IkR5bGFuIiwiaWF0IjoxNzQ3MjA5Mjc1LCJleHAiOjE3NDcyMTI4NzV9.H1pIfYb7je8MSyYi_ZBw2kfNd664M_9fGyTrDS8QUpk",
+								"type": "text"
+							}
+						],
+						"url": {
+							"raw": "{{hostname}}/api/animes/6820fd2be6e743cd10d9f7f5",
+							"host": [
+								"{{hostname}}"
+							],
+							"path": [
+								"api",
+								"animes",
+								"6820fd2be6e743cd10d9f7f5"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Supprimer Anime",
+					"request": {
+						"method": "DELETE",
+						"header": [
+							{
+								"key": "Authorization",
+								"value": "Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ1c2VySWQiOiI2ODIwZjBlNGU2ZTc0M2NkMTBkOWY3ZTMiLCJ1c2VybmFtZSI6IkR5bGFuIiwiaWF0IjoxNzQ3MjA5Mjc1LCJleHAiOjE3NDcyMTI4NzV9.H1pIfYb7je8MSyYi_ZBw2kfNd664M_9fGyTrDS8QUpk",
+								"type": "text"
+							}
+						],
+						"url": {
+							"raw": "{{hostname}}/api/animes/682146e68fc97b38e0c1867a",
+							"host": [
+								"{{hostname}}"
+							],
+							"path": [
+								"api",
+								"animes",
+								"682146e68fc97b38e0c1867a"
+							]
+						}
+					},
+					"response": []
+				}
+			]
+		}
+	]
+}

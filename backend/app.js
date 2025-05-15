@@ -9,6 +9,13 @@ await connectDB();
 
 const app = express();
 
+// Variables d'environnement
+const PORT = process.env.port || 3000;
+const NONGODB_URI =
+  process.env.NONGODB_URI ||
+  "mongodb+srv://Dylan1801:Kurokuro200118@cluster420momo.3sdip3y.mongodb.net/projetSynthese?retryWrites=true&w=majority&appName=Cluster420Momo";
+
+// Middlewares
 app.use(express.json());
 
 app.use((req, res, next) => {

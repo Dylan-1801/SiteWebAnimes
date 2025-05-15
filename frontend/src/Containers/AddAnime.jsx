@@ -23,7 +23,7 @@ const AddAnime = () => {
     try {
       setIsLoading(true);
       await sendRequest(
-        "http://localhost:5000/api/animes",
+        `${import.meta.env.VITE_BACKEND_URL}animes`,
         "POST",
         JSON.stringify(animeData),
         {

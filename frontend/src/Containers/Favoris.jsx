@@ -15,7 +15,7 @@ const Favoris = () => {
     const fetchFavorites = async () => {
       try {
         const responseData = await sendRequest(
-          `http://localhost:5000/api/users/${auth.userId}/favoris`,
+          `${import.meta.env.VITE_BACKEND_URL}users/${auth.userId}/favoris`,
           "GET",
           null,
           {
@@ -34,7 +34,9 @@ const Favoris = () => {
   const handleRemove = async (animeId) => {
     try {
       await sendRequest(
-        `http://localhost:5000/api/users/${auth.userId}/favoris/${animeId}`,
+        `${import.meta.env.VITE_BACKEND_URL}users/${
+          auth.userId
+        }/favoris/${animeId}`,
         "DELETE",
         null,
         {
