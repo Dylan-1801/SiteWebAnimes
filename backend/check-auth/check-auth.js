@@ -10,6 +10,7 @@ const checkAuth = (req, res, next) => {
     if (!token) {
       throw new Error("Authentication failed!");
     }
+    // Vérification du token
     const decodedToken = jwt.verify(token, "cleSuperSecrete!");
     console.log("---avant----");
     console.log(req.userData);

@@ -4,6 +4,7 @@ import Anime from "../models/anime.js";
 import User from "../models/user.js";
 
 //POST
+// Créer un anime
 const createAnime = async (req, res, next) => {
   const validationErrors = validationResult(req);
   if (!validationErrors.isEmpty()) {
@@ -50,6 +51,8 @@ const createAnime = async (req, res, next) => {
   res.status(201).json({ anime: createdAnime });
 };
 
+// Chercher tous les animes dans la base de données MongoDB
+// GET
 const getAllAnimes = async (req, res, next) => {
   try {
     const mongoAnimes = await Anime.find();

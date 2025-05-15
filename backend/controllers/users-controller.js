@@ -3,11 +3,13 @@ import errorHandler from "../handlers/error-handler.js";
 import User from "../models/user.js";
 import Anime from "../models/anime.js";
 
+// Inscription d'un utilisateur
+// POST
 const registerUser = async (req, res, next) => {
   const { username, password, animes, favoris } = req.body;
   let existingUser;
   try {
-    existingUser = await User.findOne({ username: username });
+    existingUser = await User.findOne({ username: username }); // Vérification si l'utilisateur existe déjà
   } catch (err) {
     const error = new errorHandler(
       "Enregistrement échoué, veuillez réessayer plus tard.",
@@ -32,7 +34,7 @@ const registerUser = async (req, res, next) => {
   });
 
   try {
-    await createdUser.save();
+    await createdUser.save(); // Enregistrement de l'utilisateur dans la base de données
   } catch (err) {
     console.log(err);
     const error = new errorHandler(
@@ -45,11 +47,13 @@ const registerUser = async (req, res, next) => {
   res.status(201).json({ user: createdUser.toObject({ getters: true }) });
 };
 
+// Connexion d'un utilisateur
+// POST
 const login = async (req, res, next) => {
   const { username, password } = req.body;
   let existingUser;
   try {
-    existingUser = await User.findOne({ username });
+    existingUser = await User.findOne({ username }); // Vérification si l'utilisateur existe
   } catch (err) {
     const error = new errorHandler(
       "Échec de connexion, veuillez réessayer plus tard.",
@@ -68,6 +72,7 @@ const login = async (req, res, next) => {
   let token;
   try {
     token = jwt.sign(
+      // Création du token
       { userId: existingUser.id, username: existingUser.username },
       "cleSuperSecrete!",
       { expiresIn: "1h" }
@@ -83,11 +88,12 @@ const login = async (req, res, next) => {
   res.status(200).json({
     userId: existingUser.id,
     username: existingUser.username,
-    token,
+    token, // Token d'authentification
   });
 };
 
 // Afficher les favoris d'un utilisateur
+// GET
 const getUserFavorites = async (req, res, next) => {
   const userId = req.params.uid;
 
@@ -101,7 +107,7 @@ const getUserFavorites = async (req, res, next) => {
   if (!userWithFavorites) {
     return next(new Error("Utilisateur non trouvé."), 404);
   }
-
+  // Vérification si l'utilisateur a des favoris
   res.json({
     favorites: userWithFavorites.favoris.map((anime) =>
       anime.toObject({ getters: true })
@@ -110,6 +116,7 @@ const getUserFavorites = async (req, res, next) => {
 };
 
 // Ajouter un anime aux favoris d'un utilisateur
+// POST
 const addFavori = async (req, res, next) => {
   const userId = req.params.uid;
   const animeId = req.params.animeId;
@@ -121,6 +128,7 @@ const addFavori = async (req, res, next) => {
       return next(error);
     }
 
+    // si l'anime n'existe pas, on ne l'ajoute pas aux favoris
     const animeExists = await Anime.exists({ _id: animeId });
     if (!animeExists) {
       const error = new errorHandler("Anime non trouvé.", 404);
@@ -143,19 +151,20 @@ const addFavori = async (req, res, next) => {
   }
 };
 // Retirer un anime des favoris d'un utilisateur
+// DELETE
 const removeFavori = async (req, res, next) => {
   const userId = req.params.uid;
   const animeId = req.params.animeId;
 
   try {
-    const user = await User.findById(userId);
+    const user = await User.findById(userId); // Vérification si l'utilisateur existe
     if (!user) {
       const error = new errorHandler("Utilisateur non trouvé.", 404);
       return next(error);
     }
 
-    user.favoris.pull(animeId);
-    await user.save();
+    user.favoris.pull(animeId); // Retirer l'anime des favoris
+    await user.save(); // Enregistrement de l'utilisateur
 
     res.status(200).json({ message: "Anime retiré des favoris." });
   } catch (err) {

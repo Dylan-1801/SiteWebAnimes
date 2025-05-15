@@ -1,5 +1,6 @@
 import mongoose from "mongoose";
 
+// Anime schema dans MongoDB
 const animeSchema = new mongoose.Schema({
   title: { type: String, required: true },
   synopsis: { type: String, required: true },

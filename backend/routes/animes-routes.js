@@ -5,10 +5,17 @@ import checkAuth from "../check-auth/check-auth.js";
 
 const router = express.Router();
 
+// Pour les routes d'animes
+// check sert à vérifier les données envoyées par le front-end
+// checkAuth sert à vérifier si l'utilisateur est authentifié
+
+// Chercher tous les animes
 router.get("/", animesController.getAllAnimes);
 
+// Cherche un anime par son id dynamique
 router.get("/:aid", animesController.getAnimesById);
 
+//// Crée un nouvel anime
 router.post(
   "/",
   [
@@ -24,6 +31,7 @@ router.post(
   animesController.createAnime
 );
 
+// Met à jour un anime partiellement
 router.patch(
   "/:aid",
   [
@@ -39,6 +47,7 @@ router.patch(
   animesController.updateAnime
 );
 
+// Supprimer un anime
 router.delete("/:aid", checkAuth, animesController.deleteAnime);
 
 export default router;
