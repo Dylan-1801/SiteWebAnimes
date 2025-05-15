@@ -35,13 +35,10 @@ describe("Composant Login - test unitaire", () => {
       "login"
     );
 
-    // Vérifie le champ username
     expect(screen.getByLabelText("username")).toBeInTheDocument();
 
-    // Vérifie le champ password
     expect(screen.getByLabelText("password")).toBeInTheDocument();
 
-    // Vérifie le bouton
     expect(
       screen.getByRole("button", { name: "loginFunction" })
     ).toBeInTheDocument();
