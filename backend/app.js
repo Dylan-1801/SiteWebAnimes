@@ -18,19 +18,30 @@ const NONGODB_URI =
 // Middlewares
 app.use(express.json());
 
+const allowedOrigins = [
+  "http://localhost:5173",
+  "https://shonenversefrontend.onrender.com",
+];
+
 app.use((req, res, next) => {
-  res.setHeader("Access-Control-Allow-Origin", "http://localhost:5173"); // header et value quels domaines peuvent acceder a notre serveur
+  const origin = req.headers.origin;
+  if (allowedOrigins.includes(origin)) {
+    res.setHeader("Access-Control-Allow-Origin", origin);
+  }
+
   res.setHeader(
     "Access-Control-Allow-Headers",
     "Origin, X-Requested-With, Content-Type, Accept, Authorization"
-  ); //quel header sont autorisés ( pourait etre * pour tout)
+  );
   res.setHeader(
     "Access-Control-Allow-Methods",
     "GET, POST, PATCH, DELETE, OPTIONS"
-  ); // quelles methodes HTTP sont autorisées
+  );
+
   if (req.method === "OPTIONS") {
     return res.sendStatus(200);
   }
+
   next();
 });
 
